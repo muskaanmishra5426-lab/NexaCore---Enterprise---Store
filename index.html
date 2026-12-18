@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexaCore | Enterprise Cloud & Security Marketplace</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top Corporate Navigation -->
+  <header class="navbar">
+    <div class="logo">
+      <span class="badge">ENTERPRISE</span>
+      <h1>NexaCore<span>OS</span></h1>
+    </div>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search AI agents, Zero-Trust security, Cloud nodes..." onkeyup="filterProducts()" />
+    </div>
+    <button class="cart-btn" onclick="toggleCart()">
+      Procurement Cart (<span id="cartCount">0</span>)
+    </button>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero">
+    <h2>Global Enterprise Infrastructure & Cybersecurity Marketplace</h2>
+    <p>Deploy sovereign AI engines, military-grade encryption suites, and cloud compliance modules for organizations & embassies.</p>
+  </section>
+
+  <!-- Category Filters -->
+  <section class="filters">
+    <button class="filter-btn active" onclick="filterCategory('All', this)">All Solutions</button>
+    <button class="filter-btn" onclick="filterCategory('Cybersecurity', this)">Cybersecurity</button>
+    <button class="filter-btn" onclick="filterCategory('AI Systems', this)">AI Systems</button>
+    <button class="filter-btn" onclick="filterCategory('Cloud Infra', this)">Cloud Infra</button>
+  </section>
+
+  <!-- Product Catalog Grid -->
+  <main class="container">
+    <div id="productGrid" class="product-grid"></div>
+  </main>
+
+  <!-- Slide-out Procurement Cart & Checkout -->
+  <aside id="cartSidebar" class="cart-sidebar">
+    <div class="cart-header">
+      <h3>Enterprise Licensing Cart</h3>
+      <button class="close-btn" onclick="toggleCart()">✕</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="total-row">
+        <span>Annual License Total:</span>
+        <strong id="cartTotal">$0</strong>
+      </div>
+      <form id="checkoutForm" onsubmit="placeOrder(event)">
+        <input type="text" id="orgName" placeholder="Organization / Embassy Name" required />
+        <input type="email" id="orgEmail" placeholder="Official Corporate Email" required />
+        <button type="submit" class="checkout-btn">Generate Enterprise License</button>
+      </form>
+    </div>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
